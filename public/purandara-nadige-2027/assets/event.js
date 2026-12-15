@@ -61,21 +61,28 @@
       if (!response.ok) throw new Error('configuration unavailable');
       const cfg = await response.json();
       if (!cfg.url || !cfg.anonKey) throw new Error('configuration incomplete');
+      const returning = new URLSearchParams(location.hash.slice(1)).has('access_token') || new URLSearchParams(location.hash.slice(1)).has('error') || new URLSearchParams(location.search).has('code');
       client = window.supabase.createClient(cfg.url, cfg.anonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
       const { data, error } = await client.auth.getSession();
       if (error) throw error;
       app.hidden = false; await renderSession(data.session);
-      client.auth.onAuthStateChange((_event, session) => { setTimeout(() => renderSession(session), 0); });
+      if (returning) {
+        history.replaceState(null, '', location.pathname + '#register');
+        document.getElementById('register').scrollIntoView();
+        if (!data.session) message('Sign-in was interrupted. Please continue with Google to try again.', 'error');
+      }
+      client.auth.onAuthStateChange((event, session) => { if (event !== 'INITIAL_SESSION') setTimeout(() => renderSession(session), 0); });
     } catch (_) { message('Online registration is being set up. Please call the team for event details.', 'error'); }
   }
   signin.addEventListener('submit', async (event) => {
     event.preventDefault(); const button = signin.querySelector('button'); button.disabled = true;
     try {
-      const email = document.getElementById('email').value.trim();
-      const { error } = await client.auth.signInWithOtp({ email, options: { emailRedirectTo: window.location.origin + '/purandara-nadige-2027/' } });
+      const { error } = await client.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: window.location.origin + '/purandara-nadige-2027/' }
+      });
       if (error) throw error;
-      message('Open the link in your email to finish registering.', 'success');
-    } catch (_) { message('Could not send the sign-in link. Please try again or contact the team.', 'error'); }
+    } catch (_) { message('Could not open Google sign-in. Please try again.', 'error'); }
     finally { button.disabled = false; }
   });
   type.addEventListener('change', syncType);
