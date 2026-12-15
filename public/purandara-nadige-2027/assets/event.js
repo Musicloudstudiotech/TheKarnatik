@@ -61,6 +61,10 @@
       if (!response.ok) throw new Error('configuration unavailable');
       const cfg = await response.json();
       if (!cfg.url || !cfg.anonKey) throw new Error('configuration incomplete');
+      fetch(cfg.url + '/auth/v1/settings', { headers: { apikey: cfg.anonKey } })
+        .then(response => response.ok ? response.json() : null)
+        .then(settings => { signin.elements.namedItem('facebook-login').hidden = settings?.external?.facebook !== true; })
+        .catch(() => {});
       const returning = new URLSearchParams(location.hash.slice(1)).has('access_token') || new URLSearchParams(location.hash.slice(1)).has('error') || new URLSearchParams(location.search).has('code');
       client = window.supabase.createClient(cfg.url, cfg.anonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
       const { data, error } = await client.auth.getSession();
@@ -69,20 +73,20 @@
       if (returning) {
         history.replaceState(null, '', location.pathname + '#register');
         document.getElementById('register').scrollIntoView();
-        if (!data.session) message('Sign-in was interrupted. Please continue with Google to try again.', 'error');
+        if (!data.session) message('Sign-in was interrupted. Please sign in again.', 'error');
       }
       client.auth.onAuthStateChange((event, session) => { if (event !== 'INITIAL_SESSION') setTimeout(() => renderSession(session), 0); });
     } catch (_) { message('Online registration is being set up. Please call the team for event details.', 'error'); }
   }
   signin.addEventListener('submit', async (event) => {
-    event.preventDefault(); const button = signin.querySelector('button'); button.disabled = true;
+    event.preventDefault(); const button = event.submitter || signin.querySelector('button'); button.disabled = true;
     try {
       const { error } = await client.auth.signInWithOAuth({
-        provider: 'google',
-        options: { redirectTo: window.location.origin + '/purandara-nadige-2027/' }
+        provider: button.value,
+        options: { scopes: button.value === 'facebook' ? 'email' : undefined, redirectTo: window.location.origin + '/purandara-nadige-2027/' }
       });
       if (error) throw error;
-    } catch (_) { message('Could not open Google sign-in. Please try again.', 'error'); }
+    } catch (_) { message('Could not open sign-in. Please try again.', 'error'); }
     finally { button.disabled = false; }
   });
   type.addEventListener('change', syncType);
