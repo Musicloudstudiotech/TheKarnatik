@@ -97,7 +97,7 @@
     const button = form.querySelector('button[type=submit]'); button.disabled = true;
     try {
       const child = type.value === 'child';
-      const record = { participant_name: document.getElementById('participant-name').value.trim(), participant_type: type.value, guardian_name: child ? guardianName.value.trim() : null, guardian_consent: child && consent.checked, phone: document.getElementById('phone').value.trim() };
+      const record = { participant_name: document.getElementById('participant-name').value.trim(), participant_type: type.value, guardian_name: child ? guardianName.value.trim() : null, guardian_consent: child && consent.checked, phone: document.getElementById('phone').value.trim(), participation: document.getElementById('participation').value };
       if (record.participant_name.length < 2 || (child && (!record.guardian_name || !record.guardian_consent))) throw new Error('invalid');
       const { error } = await client.from('purandara_nadige_registrations').insert(record);
       if (error) throw error;

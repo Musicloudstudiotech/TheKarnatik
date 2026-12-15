@@ -4,3 +4,5 @@
 .map-controls{display:flex;justify-content:flex-end;margin:0 0 10px}.map-controls button{border:1px solid #b89277;background:#fffdf8;color:var(--wine);border-radius:3px;padding:8px 12px;cursor:pointer;font:700 12px Arial,sans-serif}.map-scene{perspective:1200px}.map-scene #route-map{transition:transform .25s ease;transform-origin:center center}.map-scene.is-tilted #route-map{transform:rotateX(14deg) scale(.96)}@media(prefers-reduced-motion:reduce){.map-scene #route-map{transition:none}}
 
 #signin-form button[hidden]{display:none}
+
+#signin-form .button{display:inline-flex;align-items:center;gap:10px;background:white;color:#292724;border:1px solid #bab5ad} #signin-form .button:hover{background:#f6f4ef} #signin-form .button[hidden]{display:none}
