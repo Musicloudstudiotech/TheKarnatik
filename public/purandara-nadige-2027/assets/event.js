@@ -63,7 +63,12 @@
       if (!cfg.url || !cfg.anonKey) throw new Error('configuration incomplete');
       fetch(cfg.url + '/auth/v1/settings', { headers: { apikey: cfg.anonKey } })
         .then(response => response.ok ? response.json() : null)
-        .then(settings => { signin.elements.namedItem('facebook-login').hidden = settings?.external?.facebook !== true; })
+        .then(settings => {
+          if (settings?.external?.facebook === true) {
+            signin.elements.namedItem('facebook-login').disabled = false;
+            document.getElementById('fb-label').textContent = 'Continue with Facebook';
+          }
+        })
         .catch(() => {});
       const returning = new URLSearchParams(location.hash.slice(1)).has('access_token') || new URLSearchParams(location.hash.slice(1)).has('error') || new URLSearchParams(location.search).has('code');
       client = window.supabase.createClient(cfg.url, cfg.anonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });

@@ -6,3 +6,13 @@
 #signin-form button[hidden]{display:none}
 
 #signin-form .button{display:inline-flex;align-items:center;gap:10px;background:white;color:#292724;border:1px solid #bab5ad} #signin-form .button:hover{background:#f6f4ef} #signin-form .button[hidden]{display:none}
+
+#register.registration { display:block; padding-block:clamp(24px,4vw,48px); }
+#register .form-panel { max-width:570px; margin:auto; padding:clamp(18px,3vw,28px); }
+#register .form-panel h2 { font-size:clamp(28px,3vw,38px); margin:0 0 6px; line-height:1.12; }
+#register .form-panel > p { margin:0 0 14px; }
+#register .form-panel > .help { margin:14px 0 0; }
+#register .form-message:empty { display:none; }
+#signin-form:not([hidden]) { display:flex; flex-wrap:wrap; gap:8px; }
+#signin-form .button { margin:0; padding:10px 12px; min-height:44px; }
+#signin-form .button:disabled { color:#615e58; background:#f5f4ef; cursor:default; }
