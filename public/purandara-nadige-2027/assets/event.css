@@ -28,5 +28,7 @@
 .event-contacts { border-top: 1px solid var(--line); padding-top: 24px; }
 .event-contacts h3 { margin-bottom: 16px; }
 .event-contacts ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr)); gap: 12px 20px; margin: 0; padding: 0; list-style: none; }
-.event-contacts a { display: inline-flex; flex-direction: column; justify-content: center; min-height: 48px; text-decoration: none; }
+.event-contacts li a { display: inline-flex; flex-direction: column; justify-content: center; min-height: 48px; text-decoration: none; }
 .event-contacts a span { color: var(--wine); font-variant-numeric: tabular-nums; text-decoration: underline; text-underline-offset: 3px; }
+
+.event-contacts .contact-actions { margin: 0 0 24px; }
