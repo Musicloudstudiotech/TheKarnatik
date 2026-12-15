@@ -102,7 +102,16 @@
     const button = form.querySelector('button[type=submit]'); button.disabled = true;
     try {
       const child = type.value === 'child';
-      const record = { participant_name: document.getElementById('participant-name').value.trim(), participant_type: type.value, guardian_name: child ? guardianName.value.trim() : null, guardian_consent: child && consent.checked, phone: document.getElementById('phone').value.trim(), participation: document.getElementById('participation').value };
+      const record = { participant_name: document.getElementById('participant-name').value.trim(), participant_type: type.value, guardian_name: child ? guardianName.value.trim() : null, guardian_consent: child && consent.checked, phone: document.getElementById('phone').value.trim(), participation: document.getElementById('participation').value, email_updates: document.getElementById('email-updates').checked, whatsapp_updates: document.getElementById('whatsapp-updates').checked };
+      if (record.whatsapp_updates) {
+        const international = record.phone.replace(/[ ()-]/g, '');
+        if (!/^\+[1-9]\d{6,14}$/.test(international)) {
+          message('For WhatsApp, include your country code, for example +91 followed by your number.', 'error');
+          document.getElementById('phone').focus();
+          return;
+        }
+        record.phone = international;
+      }
       if (record.participant_name.length < 2 || (child && (!record.guardian_name || !record.guardian_consent))) throw new Error('invalid');
       const { error } = await client.from('purandara_nadige_registrations').insert(record);
       if (error) throw error;

@@ -16,3 +16,9 @@
 #signin-form:not([hidden]) { display:flex; flex-wrap:wrap; gap:8px; }
 #signin-form .button { margin:0; padding:10px 12px; min-height:44px; }
 #signin-form .button:disabled { color:#615e58; background:#f5f4ef; cursor:default; }
+
+.share-registration { margin:12px 0; font-size:14px; }
+.share-registration summary { cursor:pointer; }
+.share-registration img { display:block; max-width:100%; height:auto; }
+.update-choice { margin:16px 0 0; border:1px solid var(--line); border-radius:4px; padding:8px 12px; }
+.update-choice legend { font-size:13px; padding:0 4px; }
