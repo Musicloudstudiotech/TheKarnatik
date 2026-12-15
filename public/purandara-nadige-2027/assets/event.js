@@ -51,8 +51,8 @@
     signin.hidden = !!session; signedIn.hidden = !session;
     if (session) {
       document.getElementById('account-email').textContent = session.user.email;
-      if (await loadRegistrations()) message('You can register yourself or add a child under your account.');
-    } else { message('Sign in with your email to register and return later.'); }
+      if (await loadRegistrations()) message('');
+    } else { message(''); }
   }
   async function start() {
     try {
@@ -74,7 +74,7 @@
       const email = document.getElementById('email').value.trim();
       const { error } = await client.auth.signInWithOtp({ email, options: { emailRedirectTo: window.location.origin + '/purandara-nadige-2027/' } });
       if (error) throw error;
-      message('Check your email for the sign-in link. Opening it does not submit a registration; please return and complete the form.', 'success');
+      message('Open the link in your email to finish registering.', 'success');
     } catch (_) { message('Could not send the sign-in link. Please try again or contact the team.', 'error'); }
     finally { button.disabled = false; }
   });
@@ -86,7 +86,7 @@
     const button = form.querySelector('button[type=submit]'); button.disabled = true;
     try {
       const child = type.value === 'child';
-      const record = { participant_name: document.getElementById('participant-name').value.trim(), participant_type: type.value, guardian_name: child ? guardianName.value.trim() : null, guardian_consent: child && consent.checked, phone: document.getElementById('phone').value.trim(), participation: document.getElementById('participation').value };
+      const record = { participant_name: document.getElementById('participant-name').value.trim(), participant_type: type.value, guardian_name: child ? guardianName.value.trim() : null, guardian_consent: child && consent.checked, phone: document.getElementById('phone').value.trim() };
       if (record.participant_name.length < 2 || (child && (!record.guardian_name || !record.guardian_consent))) throw new Error('invalid');
       const { error } = await client.from('purandara_nadige_registrations').insert(record);
       if (error) throw error;
