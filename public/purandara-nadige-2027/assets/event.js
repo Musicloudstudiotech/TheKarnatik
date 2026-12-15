@@ -102,7 +102,10 @@
     const button = form.querySelector('button[type=submit]'); button.disabled = true;
     try {
       const child = type.value === 'child';
-      const record = { participant_name: document.getElementById('participant-name').value.trim(), participant_type: type.value, guardian_name: child ? guardianName.value.trim() : null, guardian_consent: child && consent.checked, phone: document.getElementById('phone').value.trim(), participation: document.getElementById('participation').value, email_updates: document.getElementById('email-updates').checked, whatsapp_updates: document.getElementById('whatsapp-updates').checked };
+      const updates = document.getElementById('update-preference').value;
+      const area = document.getElementById('area-of-residence');
+      if (area.value.trim().length < 2) { message('Please enter your locality or neighbourhood.', 'error'); area.focus(); return; }
+      const record = { area_of_residence: area.value.trim(), participant_name: document.getElementById('participant-name').value.trim(), participant_type: type.value, guardian_name: child ? guardianName.value.trim() : null, guardian_consent: child && consent.checked, phone: document.getElementById('phone').value.trim(), participation: document.getElementById('participation').value, email_updates: ['email', 'both'].includes(updates), whatsapp_updates: ['whatsapp', 'both'].includes(updates) };
       if (record.whatsapp_updates) {
         const international = record.phone.replace(/[ ()-]/g, '');
         if (!/^\+[1-9]\d{6,14}$/.test(international)) {
