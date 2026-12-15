@@ -105,7 +105,13 @@
       const updates = document.getElementById('update-preference').value;
       const area = document.getElementById('area-of-residence');
       if (area.value.trim().length < 2) { message('Please enter your locality or neighbourhood.', 'error'); area.focus(); return; }
-      const record = { area_of_residence: area.value.trim(), participant_name: document.getElementById('participant-name').value.trim(), participant_type: type.value, guardian_name: child ? guardianName.value.trim() : null, guardian_consent: child && consent.checked, phone: document.getElementById('phone').value.trim(), participation: document.getElementById('participation').value, email_updates: ['email', 'both'].includes(updates), whatsapp_updates: ['whatsapp', 'both'].includes(updates) };
+      const address = document.getElementById('full-address');
+      if (address.value.trim().length < 10) {
+        message('Please enter your full postal address, including the postal code.', 'error');
+        address.focus();
+        return;
+      }
+      const record = { full_address: address.value.trim(), area_of_residence: area.value.trim(), participant_name: document.getElementById('participant-name').value.trim(), participant_type: type.value, guardian_name: child ? guardianName.value.trim() : null, guardian_consent: child && consent.checked, phone: document.getElementById('phone').value.trim(), participation: document.getElementById('participation').value, email_updates: ['email', 'both'].includes(updates), whatsapp_updates: ['whatsapp', 'both'].includes(updates) };
       if (record.whatsapp_updates) {
         const international = record.phone.replace(/[ ()-]/g, '');
         if (!/^\+[1-9]\d{6,14}$/.test(international)) {
