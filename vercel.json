@@ -4,6 +4,9 @@
   "installCommand": "pnpm install",
   "buildCommand": "pnpm build",
   "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/purandara-nadige-2027/:path*", "destination": "/purandara-nade-2027/:path*", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/app", "destination": "/index.html" },
     { "source": "/app/:path*", "destination": "/index.html" },
