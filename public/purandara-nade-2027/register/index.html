@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Register for Purandara Nade 2027</title>
+<link rel="stylesheet" href="/purandara-nade-2027/assets/event.css?v=walk2">
+<style>[hidden]{display:none!important}main{max-width:36rem;margin:clamp(1rem,6vh,4rem) auto;padding:0 1rem}.form-panel{margin-top:1rem}.form-panel h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.15}.form-panel button img{vertical-align:middle;margin-right:.5rem}.form-panel button{cursor:pointer}.form-panel .link-button{display:block;margin-top:1rem}.form-message:empty{display:none}</style></head>
+<body><main><a href="/purandara-nade-2027/">← Purandara Nade 2027</a>
+<section class="form-panel"><h1>Register for the walk</h1>
+<p id="status" class="form-message" role="status" aria-live="polite">Opening registration…</p>
+<button id="google" class="button" hidden><img src="/purandara-nade-2027/assets/google.svg" width="20" height="20" alt="">Continue with Google</button>
+<form id="details" hidden>
+<label for="name">Full name</label><input id="name" autocomplete="name" minlength="2" maxlength="120" required>
+<label for="email">Email address</label><input id="email" type="email" autocomplete="email" maxlength="254" required>
+<label for="area">Area of residence</label><input id="area" autocomplete="address-level3" placeholder="Locality or neighbourhood" minlength="2" maxlength="120" required>
+<label for="role">Your role</label><select id="role" required><option value="">Choose your role</option><option value="musician">Musician</option><option value="aspirant">Music aspirant</option><option value="music_lover">Music lover</option><option value="other">Other participant</option></select>
+<div id="guardian" hidden><label for="guardian-name">Parent or guardian’s full name</label><input id="guardian-name" minlength="2" maxlength="120"><label><input id="consent" type="checkbox"> I am the parent or guardian and consent to this registration.</label></div>
+<button class="button" type="submit">Finish registration</button></form>
+<button class="link-button" id="child" hidden>Register a child under 18</button>
+</section></main><script src="/purandara-nade-2027/assets/supabase-client.js"></script><script src="/purandara-nade-2027/assets/register.js"></script></body></html>
