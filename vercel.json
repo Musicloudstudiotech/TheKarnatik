@@ -5,6 +5,7 @@
   "buildCommand": "pnpm build",
   "outputDirectory": "dist",
   "redirects": [
+    { "source": "/2027", "destination": "/purandara-nade-2027/#songs", "permanent": false },
     { "source": "/purandara-nadige-2027/", "destination": "/purandara-nade-2027/", "permanent": true },
     { "source": "/purandara-nadige-2027/:path*", "destination": "/purandara-nade-2027/:path*", "permanent": true }
   ],
