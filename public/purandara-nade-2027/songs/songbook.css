@@ -17,3 +17,6 @@
 
 .mp3-download {display:inline-flex;align-items:center;gap:.45em;min-height:44px;color:var(--wine);font-weight:700;text-underline-offset:.2em;margin-bottom:1rem;}
 .practice-song audio,.sheet audio {margin-bottom:.25rem;}
+.script-choice:not([hidden]) {display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin:1.2rem 0;}
+.script-choice label {font-weight:700;}
+.script-choice select {font:inherit;padding:.4rem .7rem;border:1px solid var(--line);border-radius:.3rem;color:var(--wine);background:var(--white);min-height:44px;}
