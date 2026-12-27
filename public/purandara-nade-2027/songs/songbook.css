@@ -14,3 +14,6 @@
 .practice-song audio {display:block;width:100%;max-width:35rem;margin:0 0 1.3rem;}
 .practice-song .verses p {font-size:clamp(1.12rem,2vw,1.32rem);line-height:1.95;margin:0 0 1.15em;overflow-wrap:anywhere;}
 .practice-song .verses p:last-child {margin-bottom:0;}
+
+.mp3-download {display:inline-flex;align-items:center;gap:.45em;min-height:44px;color:var(--wine);font-weight:700;text-underline-offset:.2em;margin-bottom:1rem;}
+.practice-song audio,.sheet audio {margin-bottom:.25rem;}
