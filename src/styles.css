@@ -743,6 +743,15 @@ button {
   }
 
   .landing-nav nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    padding: 10px 18px;
+    background: #123437;
+    border-radius: 0 0 0 8px;
+  }
+
+  .landing-nav nav a:not(.landing-event-link) {
     display: none;
   }
 

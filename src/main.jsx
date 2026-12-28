@@ -5282,6 +5282,7 @@ function LandingPage({
         <nav aria-label="Landing page navigation">
           <a href="#story">Our story</a>
           <a href="#legacy">Legacy</a>
+          <a className="landing-event-link" href="/purandara-nade-2027/">Purandara Nade 2027</a>
           <a href="/downloads">Downloads</a>
           <a href="#beta">Private beta</a>
         </nav>
