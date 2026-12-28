@@ -11,13 +11,23 @@ for (const block of blocks) {
   }
 }
 
+// Use familiar English spellings for the existing Kannada pronunciation.
+function singAlong(roman) {
+  const sounds = { 'ā': 'aa', 'ī': 'ee', 'ū': 'oo', 'ē': 'e', 'ō': 'o',
+    'ś': 'sh', 'ṣ': 'sh', 'c': 'ch', 'ch': 'chh', 'ñ': 'ny', 'ṅ': 'ng',
+    'r̥': 'ri', '॥': '||' };
+  return roman.replace(/ṁ(?=[kgcjṭḍtd])/gu, 'n').replace(/ch|r̥|[āīūēōśṣcñṅ॥]/gu, sound => sounds[sound])
+    .normalize('NFD').replace(/\p{M}/gu, '');
+}
+
 function display(script) {
   if (![...picker.options].some(option => option.value === script)) script = 'Knda';
   picker.value = script;
   for (const { node, original } of entries) {
-    node.data = readings[original][script] ?? original;
+    const reading = readings[original];
+    node.data = script === 'English' ? singAlong(reading.Latn) : reading[script] ?? original;
   }
-  for (const block of blocks) block.lang = 'kn-' + script;
+  for (const block of blocks) block.lang = 'kn-' + (script === 'English' ? 'Latn' : script);
 }
 
 let saved;
