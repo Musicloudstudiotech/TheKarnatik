@@ -1,7 +1,7 @@
 import { readings } from './lyric-scripts.js';
 
 const picker = document.querySelector('#lyric-script');
-const blocks = [...document.querySelectorAll('[lang="kn"]')];
+const blocks = [...document.querySelectorAll('.practice-song [lang="kn"], .sheet [lang="kn"]')];
 const entries = [];
 for (const block of blocks) {
   const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
